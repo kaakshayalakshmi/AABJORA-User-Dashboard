@@ -1,0 +1,23 @@
+AABJORA
+Local job and internship portal
+
+1. Extract the entire ZIP into a writable folder on your laptop.
+2. Use Java 21. To check your installation, run java -version in a terminal.
+3. On Windows, double-click Start-AABJORA.cmd.
+   On macOS or Linux, open a terminal in this folder and run bash start-aabjora.sh
+4. Keep the terminal open. The launcher tries to open Chrome.
+   If needed, open http://localhost:8080/ manually.
+5. Select Get started to register a student.
+
+The first run creates the administrator login in .local/admin.txt.
+Open Chrome Incognito and sign in at http://localhost:8080/login to review applications.
+Do not share .local or upload it to GitHub.
+
+For a full demonstration, select Apply via, then AABJORA. Choose a practice listing.
+Employer roles direct you to the original provider. Track them after applying there.
+
+For MySQL Workbench, read docs/SETUP.md before starting your demonstration.
+Without MySQL settings, the app uses its own persistent local H2 database.
+Email defaults to .local/outbox. Set up SMTP in private settings for actual delivery.
+
+Stop the application with Ctrl+C in the terminal. No public deployment is included.

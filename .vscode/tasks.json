@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build AABJORA web",
+      "type": "shell",
+      "command": "npm ci && npm run build",
+      "windows": {
+        "options": {
+          "cwd": "${workspaceFolder}/web",
+          "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+        }
+      },
+      "options": { "cwd": "${workspaceFolder}/web" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build and test AABJORA",
+      "type": "shell",
+      "command": "mvn -B -ntp clean package",
+      "group": { "kind": "build", "isDefault": true },
+      "dependsOn": "Build AABJORA web",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run AABJORA on localhost",
+      "type": "shell",
+      "command": "java -jar target/aabjora-1.0.0.jar",
+      "dependsOn": "Build and test AABJORA",
+      "problemMatcher": []
+    }
+  ]
+}

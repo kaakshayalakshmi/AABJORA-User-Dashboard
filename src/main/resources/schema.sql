@@ -1,0 +1,87 @@
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  email VARCHAR(254) UNIQUE NOT NULL,
+  password_hash VARCHAR(100) NOT NULL,
+  full_name VARCHAR(90) NOT NULL,
+  user_role VARCHAR(12) NOT NULL DEFAULT 'USER',
+  enabled BOOLEAN NOT NULL DEFAULT TRUE,
+  token_version INT NOT NULL DEFAULT 0,
+  city VARCHAR(120) NOT NULL DEFAULT '',
+  headline VARCHAR(150) NOT NULL DEFAULT '',
+  education TEXT,
+  skills VARCHAR(600) NOT NULL DEFAULT '',
+  experience TEXT,
+  resume LONGBLOB,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS resets (
+  user_id BIGINT PRIMARY KEY,
+  digest CHAR(64) NOT NULL UNIQUE,
+  expires_at TIMESTAMP NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS opportunities (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  title VARCHAR(150) NOT NULL,
+  company VARCHAR(110) NOT NULL,
+  kind VARCHAR(18) NOT NULL,
+  category VARCHAR(100) NOT NULL,
+  location VARCHAR(180) NOT NULL,
+  work_mode VARCHAR(32) NOT NULL,
+  monthly_pay INT,
+  pay_note VARCHAR(120) NOT NULL,
+  period VARCHAR(110) NOT NULL,
+  opens_on DATE,
+  deadline DATE,
+  skills VARCHAR(500) NOT NULL,
+  description TEXT NOT NULL,
+  eligibility TEXT NOT NULL,
+  link VARCHAR(1000) NOT NULL,
+  source VARCHAR(48) NOT NULL,
+  checked_on DATE,
+  archived BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT valid_pay CHECK (monthly_pay IS NULL OR monthly_pay >= 0)
+);
+
+CREATE TABLE IF NOT EXISTS bookmarks (
+  user_id BIGINT NOT NULL,
+  opportunity_id BIGINT NOT NULL,
+  PRIMARY KEY (user_id, opportunity_id),
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (opportunity_id) REFERENCES opportunities(id)
+);
+
+CREATE TABLE IF NOT EXISTS applications (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  opportunity_id BIGINT NOT NULL,
+  stage VARCHAR(16) NOT NULL,
+  note TEXT NOT NULL,
+  resume LONGBLOB,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (user_id, opportunity_id),
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (opportunity_id) REFERENCES opportunities(id)
+);
+
+CREATE TABLE IF NOT EXISTS history (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  application_id BIGINT NOT NULL,
+  stage VARCHAR(16) NOT NULL,
+  changed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (application_id) REFERENCES applications(id)
+);
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  message VARCHAR(640) NOT NULL,
+  target VARCHAR(130) NOT NULL,
+  seen BOOLEAN NOT NULL DEFAULT FALSE,
+  reminder_key VARCHAR(140) UNIQUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);

@@ -1,0 +1,14 @@
+# For java -jar only. Copy to .local/settings.properties and uncomment the values you need.
+# Use a distinct database and a dedicated database user.
+# DB_URL=jdbc:mysql://127.0.0.1:3306/aabjora?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+# DB_USER=portal
+# DB_PASSWORD=
+# ADMIN_EMAIL=admin@aabjora.test
+# ADMIN_PASSWORD=
+# JWT_SECRET=
+# INCLUDE_EXAMPLES=false
+# SMTP_HOST=
+# SMTP_PORT=587
+# SMTP_USER=
+# SMTP_PASSWORD=
+# SMTP_FROM=
