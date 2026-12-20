@@ -47,3 +47,7 @@ Spring Page responses currently load only the first page; filters and load-more 
 ## Project structure
 
 `src/` contains the UI and data adapter; `server/jobicy.mjs` provides the local feed proxy; `docs/` contains integration and design notes. Provider data should not be treated as verified facts without checking the original listing.
+# Student profile and dashboard
+
+Open `/dashboard` to manage a student profile, education, skills, experience, a PDF resume and saved opportunities. The default profile and resume storage is local to the current browser and device; it is not an authenticated or production-ready account. The profile service contract and Spring Boot integration requirements are documented in [the dashboard module](src/Abjora%20User%20Dashboard/README.md).
+

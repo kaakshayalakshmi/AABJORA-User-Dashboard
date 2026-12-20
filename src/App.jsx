@@ -8,6 +8,7 @@ import ListingsPage from './pages/ListingsPage';
 import DetailsPage from './pages/DetailsPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 import NotFoundPage from './pages/NotFoundPage';
+import StudentDashboard from './Abjora User Dashboard/StudentDashboard';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -28,6 +29,7 @@ export default function App() {
     <Route path="/opportunities" element={<ListingsPage />} />
     <Route path="/jobs" element={<ListingsPage listingType="jobs" />} />
     <Route path="/internships" element={<ListingsPage listingType="internships" />} />
+    <Route path="/dashboard" element={<StudentDashboard />} />
     <Route path="/opportunities/:id" element={<DetailRoute notify={notify} />} />
     <Route path="/apply" element={<PlaceholderPage type="apply" />} />
     <Route path="/login" element={<PlaceholderPage type="login" />} />

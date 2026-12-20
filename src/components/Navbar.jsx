@@ -9,6 +9,7 @@ const links = [
   { to: '/jobs', label: 'Jobs' },
   { to: '/internships', label: 'Internships' },
   { to: '/opportunities', label: 'Explore' },
+  { to: '/dashboard', label: 'Dashboard' },
 ];
 
 export default function Navbar() {
